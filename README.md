@@ -5,7 +5,7 @@
 <h1 align="center">MaXMB</h1>
 
 <p align="center"><b>The XMB, taken to the Max.</b><br>
-A PlayStation&nbsp;3 Style XrossMediaBar for Windows. Your games, music, photos, videos and the web, in one controller friendly system.</p>
+A PlayStation&nbsp;3 Style XrossMediaBar for Linux and Windows. Your games, music, photos, videos and the web, in one controller friendly system.</p>
 
 ---
 
@@ -100,10 +100,10 @@ If you want to use MaXMB, be sure to download the setup from **[Releases](https:
 - **Pre-Loading** of songs and videos for smooth playback.
 
 **Web browsing inside the system**
-- An Internet Browser and Internet Search powered by LibreWolf, controlled entirely with a controller, with the On-Screen Keyboard for typing.
+- An Internet Browser and Internet Search powered by LibreWolf. The in-app controller controls and On-Screen Keyboard are currently Windows-only; on Linux LibreWolf opens as a regular browser window.
 
 **Built to stay out of your way**
-- Everything lives in the system's own folders. Temporary files are the only ones that go to the Windows Temp folder.
+- Everything lives in the system's own folders. Temporary files are the only ones that go to the operating system's temporary folder.
 - Power saving options for slower computers, a HUD toggle and Screenshot support.
 
 ---
@@ -150,7 +150,7 @@ These are still to be added:
 
 - [x] **Steam Friend Integration**
 - [x] **Trophy Integration**
-- [ ] **Support for Linux**
+- [x] **Support for Linux**
 - [ ] **Support for macOS**
 - [ ] **Multiple Language Support**
 
@@ -158,7 +158,7 @@ These are still to be added:
 
 ## Requirements
 
-- **Windows 10 or 11.**
+- **Windows 10 or 11, or Linux (GTK 3/WebKitGTK 4.1).**
 - **RPCS3 and PS3UPDAT.PUP:** Needed to be able to use the original wave and the Music Player Visualizers.
 - **FFmpeg:** Needed for converting videos, video icons, songs and PS3 game previews and music.
 - **LibreWolf:** Needed for the Internet Browser, Internet Search and YouTube.
@@ -178,7 +178,11 @@ See the MaXMB Manual for setup and controls.
 
 If you'd rather not use the installer, or want to test or change the system yourself, you can run it straight from this repository.
 
-**What you need** (Windows 10 or 11)
+**What you need**
+
+Choose the platform-specific toolchain below.
+
+**Windows 10 or 11**
 
 | Tool | Why | Where |
 |---|---|---|
@@ -187,13 +191,33 @@ If you'd rather not use the installer, or want to test or change the system your
 | **Node.js** (LTS) | Runs the Tauri tools that build and start the system. | [nodejs.org](https://nodejs.org) |
 | **Microsoft Edge WebView2** | What the system is displayed with. Already part of Windows 10 (1803 and later) and 11. If it's missing, install the "Evergreen Bootstrapper". | [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) |
 
+**Linux**
+
+Install the GTK/WebKit build dependencies used by Tauri. Debian/Ubuntu:
+
+```bash
+sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file \
+  libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+```
+
+Then install Rust 1.92 or newer, Node.js LTS, FFmpeg, and your desktop browser integration tools.
+
 - **RPCS3:** Take `canyon.qrc`, `earth.qrc` and `lines.qrc` from RPCS3's `dev_flash/vsh/resource/qgl` folder (Once the PS3 firmware is installed in it) and put them in `src-tauri/resources/ps3/` (They're then included in your builds). In an installed copy, they go in the `resources/ps3` folder inside MaXMB's folder.
-- **FFmpeg:** Put `ffmpeg.exe` in `src-tauri/resources/ffmpeg/` (It's then included in your builds), or have it on your PATH.
-- **LibreWolf:** Put the portable version in `content/Browser/LibreWolf/`, so `librewolf.exe` is in that folder.
+- **FFmpeg:** Put `ffmpeg.exe` (Windows) or `ffmpeg` (Linux) in `src-tauri/resources/ffmpeg/` (It's then included in your builds), or have it on your PATH.
+- **LibreWolf:** Put the portable version in `content/Browser/LibreWolf/`, with `librewolf.exe` on Windows or `librewolf` on Linux.
 
 **Run it**
 
 ```bat
+git clone https://github.com/MaxiBono/MaXMB
+cd MaXMB
+npm install
+npm run dev
+```
+
+On Linux, use the same commands in a shell:
+
+```bash
 git clone https://github.com/MaxiBono/MaXMB
 cd MaXMB
 npm install

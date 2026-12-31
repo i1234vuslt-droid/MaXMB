@@ -50,7 +50,9 @@ lzxd = "0.2"
 # (a part of the system failing -- the pop-up, a sync, a download -- ends only that part, written
 # to the log; MaXMB stays open)
 panic = "unwind"
-codegen-units = 1
-lto = true
+# Multiple codegen units and no LTO keep Linux release builds practical on
+# machines with less memory while preserving optimized binaries.
+codegen-units = 16
+lto = false
 opt-level = "s"
 strip = true
