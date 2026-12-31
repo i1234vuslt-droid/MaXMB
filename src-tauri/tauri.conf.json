@@ -36,7 +36,7 @@
       "../content/Icon": "content/Icon",
       "../content/Photos": "content/Photos",
       "../content/Sound Effects": "content/Sound Effects",
-      "../content/Cursor": "content/Cursor",
+      "../content/cursor": "content/cursor",
       "../content/Avatars": "content/Avatars"
     }
   }
